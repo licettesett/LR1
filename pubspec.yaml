@@ -19,7 +19,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/icons/
     - assets/icons/bottom_navigation/
     - assets/icons/search/
     - assets/icons/card_menu/
-    - assets/images/places/
+    - assets/icons/categories/
+    - assets/images/
+    - assets/images/places/hermitage/
+    - assets/images/places/four_seasons/
+    - assets/images/places/gorky_park/

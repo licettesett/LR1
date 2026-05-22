@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pw1/uikit/bottom_navigation_bar.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
-import 'package:pw1/feature/places/presentation/places_screen.dart';
+import 'package:pw1/feature/places/presentation/screens/places_screen.dart';
 
 class BottomNavScreen extends StatefulWidget {
   const BottomNavScreen({super.key});
