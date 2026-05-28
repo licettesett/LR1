@@ -4,6 +4,8 @@ import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:pw1/feature/places/presentation/widgets/place_card.dart';
 import 'package:pw1/feature/places/presentation/screens/place_detail_screen.dart';
 import 'package:pw1/feature/filter/presentation/screens/filter_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pw1/navigation/app_router.dart';
 
 class PlacesScreen extends StatefulWidget {
   const PlacesScreen({super.key});
@@ -65,74 +67,69 @@ class _PlacesScreenState extends State<PlacesScreen> {
     });
   }
 
-  void _openDetailForPlace(Map<String, dynamic> place) {
-    final originalIndex = _places.indexWhere((p) => p['title'] == place['title']);
-    
-    List<String> images;
-    
-    switch (originalIndex) {
-      case 0:
-        images = [
-          'assets/images/places/hermitage/hermitage_1.jpg',
-          'assets/images/places/hermitage/hermitage_2.jpg',
-          'assets/images/places/hermitage/hermitage_3.jpg',
-        ];
-        break;
-      case 1:
-        images = [
-          'assets/images/places/four_seasons/four_seasons_1.jpeg',
-          'assets/images/places/four_seasons/four_seasons_2.jpg',
-          'assets/images/places/four_seasons/four_seasons_3.jpeg',
-        ];
-        break;
-      case 2:
-        images = [
-          'assets/images/places/gorky_park/gorky_park_1.jpg',
-          'assets/images/places/gorky_park/gorky_park_2.jpg',
-          'assets/images/places/gorky_park/gorky_park_3.jpg',
-        ];
-        break;
-      default:
-        images = [place['imageUrl']];
-    }
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => PlaceDetailScreen(
-          title: place['title'],
-          category: place['category'],
-          status: place['status'],
-          description: place['description'],
-          imageUrls: images,
-        ),
-      ),
-    );
+void _openDetailForPlace(Map<String, dynamic> place) {
+  final originalIndex = _places.indexWhere((p) => p['title'] == place['title']);
+  
+  List<String> images;
+  
+  switch (originalIndex) {
+    case 0:
+      images = [
+        'assets/images/places/hermitage/hermitage_1.jpg',
+        'assets/images/places/hermitage/hermitage_2.jpg',
+        'assets/images/places/hermitage/hermitage_3.jpg',
+      ];
+      break;
+    case 1:
+      images = [
+        'assets/images/places/four_seasons/four_seasons_1.jpeg',
+        'assets/images/places/four_seasons/four_seasons_2.jpg',
+        'assets/images/places/four_seasons/four_seasons_3.jpeg',
+      ];
+      break;
+    case 2:
+      images = [
+        'assets/images/places/gorky_park/gorky_park_1.jpg',
+        'assets/images/places/gorky_park/gorky_park_2.jpg',
+        'assets/images/places/gorky_park/gorky_park_3.jpg',
+      ];
+      break;
+    default:
+      images = [place['imageUrl'] as String];
   }
 
+  context.push(
+    AppRouter.placeDetail,
+    extra: {
+      'title': place['title'],
+      'category': place['category'],
+      'status': place['status'],
+      'description': place['description'],
+      'imageUrls': images,
+    },
+  );
+}
   void _onSearchChanged(String value) {
     print('Текст: $value');
   }
 
-  void _onFilterTap() async {
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => FilterScreen(
-          allPlaces: _places,
-          selectedCategories: _selectedFilterCategories,  // передаем текущие
-          selectedDistance: _selectedDistance,             // передаем текущие
-        ),
-      ),
-    );
-    
-    if (result != null) {
-      setState(() {
-        _selectedFilterCategories = Set<String>.from(result['categories']);
-        _selectedDistance = result['distance'];
-      });
-    }
+void _onFilterTap() async {
+  final result = await context.push(
+    AppRouter.filter,
+    extra: {
+      'allPlaces': _places,
+      'selectedCategories': _selectedFilterCategories,
+      'selectedDistance': _selectedDistance,
+    },
+  );
+  
+  if (result != null && result is Map<String, dynamic>) {
+    setState(() {
+      _selectedFilterCategories = Set<String>.from(result['categories'] as List<dynamic>);
+      _selectedDistance = result['distance'] as RangeValues?;
+    });
   }
+}
 
   @override
   void dispose() {

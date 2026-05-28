@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:pw1/uikit/typography/app_text_styles.dart';
+import 'package:go_router/go_router.dart';
 
 class FilterScreen extends StatefulWidget {
   final List<Map<String, dynamic>> allPlaces;
@@ -51,13 +52,12 @@ class _FilterScreenState extends State<FilterScreen> {
     });
   }
 
-  void _showResults() {
-    // Возвращаем результат на предыдущий экран
-    Navigator.pop(context, {
-      'categories': _selectedCategories.toList(),
-      'distance': _distanceRange,
-    });
-  }
+void _showResults() {
+  context.pop({
+    'categories': _selectedCategories.toList(),
+    'distance': _distanceRange,
+  });
+}
 
   // Подсчет кол-ва мест по фильтрам
   int _getFilteredPlacesCount() {

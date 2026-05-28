@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:pw1/feature/onboarding/presentation/screens/onboarding_screen.dart';
-import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:flutter/gestures.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pw1/navigation/app_router.dart';
+import 'package:pw1/uikit/colors/app_colors.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,9 +13,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Интересные места',
       debugShowCheckedModeBanner: false,
+      routerConfig: AppRouter.router,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.green),
         useMaterial3: true,
@@ -26,7 +28,6 @@ class MyApp extends StatelessWidget {
           PointerDeviceKind.stylus,
         },
       ),
-      home: const OnboardingScreen(),
     );
   }
 }

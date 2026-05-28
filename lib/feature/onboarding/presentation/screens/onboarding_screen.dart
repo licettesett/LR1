@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:pw1/feature/common/presentation/screens/bottom_nav_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pw1/navigation/app_router.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -31,19 +33,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-  void _next() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const BottomNavScreen()),
-    );
-  }
+void _next() {
+  context.go(AppRouter.home);
+}
 
-  void _skip() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const BottomNavScreen()),
-    );
-  }
+void _skip() {
+  context.go(AppRouter.home);
+}
 
   @override
   Widget build(BuildContext context) {
