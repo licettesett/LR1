@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:pw1/uikit/typography/app_text_styles.dart';
 import 'package:pw1/feature/favorites/presentation/widgets/favorite_card.dart';
+import 'package:pw1/services/favorites_service.dart';
 
 enum FavoriteTab { wantToVisit, visited }
 
@@ -14,6 +15,10 @@ class FavoritesScreen extends StatefulWidget {
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
   FavoriteTab _currentTab = FavoriteTab.wantToVisit;
+
+  final FavoritesService _favoritesService = FavoritesService();
+  List<Map<String, dynamic>> _favoritePlaces = [];
+  bool _isLoading = true;
 
   // Данные для "Хочу посетить"
   final List<Map<String, dynamic>> _wantToVisit = [
@@ -53,6 +58,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     });
   }
 
+  Future<void> _loadFavoritePlaces() async {
+    // Здесь нужно будет получать места по ID из базы
+    // Пока заглушка — покажем все места с isFavorite = true
+    // В реальном проекте нужно хранить полные данные о месте
+    _isLoading = false;
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(

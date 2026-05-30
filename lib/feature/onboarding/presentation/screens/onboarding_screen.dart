@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
-import 'package:pw1/feature/common/presentation/screens/bottom_nav_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pw1/navigation/app_router.dart';
 
@@ -33,22 +32,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-void _next() {
-  context.go(AppRouter.home);
-}
+  void _next() {
+    context.go(AppRouter.home);
+  }
 
-void _skip() {
-  context.go(AppRouter.home);
-}
+  void _skip() {
+    context.go(AppRouter.home);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? AppColors.white : AppColors.main;
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
+
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: bgColor,
       body: SafeArea(
         child: Column(
           children: [
-            // Кнопка "Пропустить" (только на первых двух страницах)
             if (_currentPage != 2)
               Padding(
                 padding: const EdgeInsets.only(top: 16, right: 16),
@@ -75,8 +77,7 @@ void _skip() {
                 ),
               )
             else
-              const SizedBox(height: 52), // Сохраняем место, когда кнопки нет
-            // PageView с тремя страницами
+              const SizedBox(height: 52),
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -87,11 +88,13 @@ void _skip() {
                 },
                 itemCount: _pages.length,
                 itemBuilder: (context, index) {
-                  return OnboardingPageWidget(page: _pages[index]);
+                  return OnboardingPageWidget(
+                    page: _pages[index],
+                    textColor: textColor,
+                  );
                 },
               ),
             ),
-            // Индикатор страниц
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(_pages.length, (index) {
@@ -108,7 +111,6 @@ void _skip() {
               }),
             ),
             const SizedBox(height: 16),
-            // Резервируем место под кнопку на всех страницах (высота 48 + отступы)
             Container(
               height: 72,
               alignment: Alignment.center,
@@ -160,8 +162,13 @@ class OnboardingPage {
 
 class OnboardingPageWidget extends StatelessWidget {
   final OnboardingPage page;
+  final Color textColor;
 
-  const OnboardingPageWidget({required this.page, super.key});
+  const OnboardingPageWidget({
+    required this.page,
+    required this.textColor,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -195,12 +202,12 @@ class OnboardingPageWidget extends StatelessWidget {
               const SizedBox(height: 40),
               Text(
                 page.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Roboto',
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   height: 1.2,
-                  color: AppColors.main,
+                  color: textColor,
                 ),
                 textAlign: TextAlign.center,
               ),

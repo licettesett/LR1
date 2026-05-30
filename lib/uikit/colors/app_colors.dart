@@ -11,4 +11,24 @@ class AppColors {
   static const Color secondary2 = Color(0xFF7C7E92);
   static const Color inactiveBlack = Color(0x8F7C7E92);
   static const Color background = Color(0xFFF5F5F5);
+  static const Color dark = Color(0xFF1A1A20);
+
+  // Динамические цвета для тёмной темы
+  static Color surface(BuildContext context) {
+    return Theme.of(context).brightness == Brightness.dark 
+        ? main 
+        : white;
+  }
+
+  static Color textColor(BuildContext context) {
+    return Theme.of(context).brightness == Brightness.dark 
+        ? white 
+        : main;
+  }
+
+  static Color cardBackground(BuildContext context) {
+    return Theme.of(context).brightness == Brightness.dark 
+        ? secondary 
+        : background;
+  }
 }

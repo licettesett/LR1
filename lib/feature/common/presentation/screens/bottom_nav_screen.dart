@@ -39,6 +39,8 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -50,7 +52,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: isDark ? AppColors.main : AppColors.white,
         body: Stack(
           children: [
             _buildOffstageNavigator(0, const PlacesScreen()),

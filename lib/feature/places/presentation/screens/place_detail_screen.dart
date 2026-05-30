@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pw1/uikit/colors/app_colors.dart';
 import 'package:pw1/uikit/typography/app_text_styles.dart';
+import 'package:pw1/services/favorites_service.dart';
 
 class PlaceDetailScreen extends StatefulWidget {
   final String title;
   final String category;
-  final String status; // например "открыто" или "закрыто"
+  final String status;
   final String description;
   final List<String> imageUrls;
+  final int placeId;
+  final bool isFavorite;
 
   const PlaceDetailScreen({
     required this.title,
@@ -16,6 +19,8 @@ class PlaceDetailScreen extends StatefulWidget {
     required this.status,
     required this.description,
     required this.imageUrls,
+    required this.placeId,
+    required this.isFavorite,
     super.key,
   });
 
@@ -24,15 +29,23 @@ class PlaceDetailScreen extends StatefulWidget {
 }
 
 class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
-  bool _isFavorite = false;
+  late bool _isFavorite;
+  final FavoritesService _favoritesService = FavoritesService();
   final PageController _pageController = PageController();
   int _currentImageIndex = 0;
 
-  void _toggleFavorite() {
+  @override
+  void initState() {
+    super.initState();
+    _isFavorite = widget.isFavorite;
+  }
+
+  void _toggleFavorite() async {
+    final newValue = !_isFavorite;
     setState(() {
-      _isFavorite = !_isFavorite;
+      _isFavorite = newValue;
     });
-    print('Избранное: $_isFavorite');
+    await _favoritesService.saveFavorite(widget.placeId, newValue);
   }
 
   void _buildRoute() {
@@ -74,7 +87,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                   },
                 ),
               ),
-              // Индикатор страниц (точки внизу картинки)
+              // Индикатор страниц
               Positioned(
                 bottom: 16,
                 left: 0,
@@ -95,7 +108,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                   }),
                 ),
               ),
-              // Кнопка "Назад" (стрелка)
+              // Кнопка "Назад"
               Positioned(
                 top: 16,
                 left: 16,
@@ -121,13 +134,11 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Заголовок
                   Text(
                     widget.title,
                     style: AppTextStyles.title24,
                   ),
                   const SizedBox(height: 8),
-                  // Категория и статус
                   Row(
                     children: [
                       Text(
@@ -142,7 +153,6 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // Описание
                   Text(
                     widget.description,
                     style: AppTextStyles.description14,

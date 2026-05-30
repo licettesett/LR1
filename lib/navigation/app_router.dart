@@ -44,6 +44,8 @@ class AppRouter {
               status: extra['status'],
               description: extra['description'],
               imageUrls: List<String>.from(extra['imageUrls']),
+              placeId: extra['placeId'] as int,
+              isFavorite: extra['isFavorite'] as bool,
             ),
             transitionsBuilder: (context, animation, secondaryAnimation, child) {
               return FadeTransition(

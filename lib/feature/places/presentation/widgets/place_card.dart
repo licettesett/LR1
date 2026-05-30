@@ -24,11 +24,13 @@ class PlaceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: isDark ? AppColors.secondary : AppColors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -41,7 +43,6 @@ class PlaceCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Верхняя часть с картинкой
             ClipRRect(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(16),
@@ -49,7 +50,6 @@ class PlaceCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  // Изображение
                   Image.network(
                     imageUrl,
                     height: 160,
@@ -63,7 +63,6 @@ class PlaceCard extends StatelessWidget {
                       );
                     },
                   ),
-                  // Категория (слева сверху)
                   Positioned(
                     left: 12,
                     top: 12,
@@ -74,13 +73,10 @@ class PlaceCard extends StatelessWidget {
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: AppColors.white,
-                        shadows: [
-                          Shadow(color: Colors.black54, blurRadius: 4),
-                        ],
+                        shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
                       ),
                     ),
                   ),
-                  // Сердечко (справа сверху)
                   Positioned(
                     right: 12,
                     top: 12,
@@ -99,12 +95,11 @@ class PlaceCard extends StatelessWidget {
                 ],
               ),
             ),
-            // Нижняя часть с текстом (серый фон)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: isDark ? AppColors.dark : AppColors.background,
                 borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(16),
                   bottomRight: Radius.circular(16),
@@ -115,11 +110,11 @@ class PlaceCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Roboto',
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.main,
+                      color: isDark ? AppColors.white : AppColors.main,
                       height: 20 / 16,
                     ),
                     maxLines: 1,

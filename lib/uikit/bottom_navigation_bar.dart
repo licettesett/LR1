@@ -14,6 +14,8 @@ class BottomNavigationBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       decoration: BoxDecoration(
         boxShadow: [
@@ -26,7 +28,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
       ),
       child: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.white,
+        backgroundColor: isDark ? AppColors.main : AppColors.white,
         selectedItemColor: AppColors.green,
         unselectedItemColor: AppColors.inactiveBlack,
         selectedLabelStyle: const TextStyle(
